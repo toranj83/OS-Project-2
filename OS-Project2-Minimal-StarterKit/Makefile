@@ -18,8 +18,7 @@ build:
 	mkdir -p build
 
 test: all
-	@echo "TODO: add automated tests to this target" >&2
-	@exit 1
+	@python3 tests/run_tests.py ./$(TARGET)
 
 clean:
 	rm -rf build $(TARGET)
