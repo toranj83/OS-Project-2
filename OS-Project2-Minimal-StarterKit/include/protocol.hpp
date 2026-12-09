@@ -35,3 +35,6 @@ enum class IoResult {
 // Low-level helpers: loop on partial I/O, retry on EINTR.
 IoResult read_full(int fd, void* buf, std::size_t len);
 bool write_full(int fd, const void* buf, std::size_t len);
+
+bool send_message(int fd, MsgType type, const void* payload, std::size_t len);
+IoResult recv_message(int fd, MsgType& type, std::vector<std::uint8_t>& payload);
